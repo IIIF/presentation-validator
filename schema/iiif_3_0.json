@@ -1041,7 +1041,8 @@
                         "next": { "$ref": "#/classes/annotationPageRef" },
                         "prev": { "$ref": "#/classes/annotationPageRef" },
                         "first": { "$ref": "#/classes/annotationPageRef" },
-                        "last": { "$ref": "#/classes/annotationPageRef" }
+                        "last": { "$ref": "#/classes/annotationPageRef" },
+                        "seeAlso": { "$ref": "#/classes/seeAlso" }
                     },
                     "required": ["id","type","items"],
                     "additionalProperties": false
