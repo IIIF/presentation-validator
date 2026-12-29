@@ -93,6 +93,37 @@ class TestAll(unittest.TestCase):
 
                 self.assertTrue(result.passed, 'Expected manifest {} to pass validation but it failed'.format(good))
 
+    def test_annotation_page_see_also_v3(self):
+        links = [
+            {'id': 'https://example.org/metadata/page.xml',
+             'type': 'Dataset', 'format': 'application/xml'},
+            {'id': 'https://example.org/metadata/page.json',
+             'type': 'Dataset', 'format': 'application/ld+json'},
+        ]
+        for fixture in ('fixtures/3/annoPage.json', 'fixtures/3/simple_video.json'):
+            with self.subTest(fixture=fixture):
+                resource = json.loads(read_fixture(fixture))
+                page = (resource if resource['type'] == 'AnnotationPage'
+                        else resource['items'][0]['items'][0])
+                page['seeAlso'] = links
+                result = check_manifest(json.dumps(resource), '3.0')
+                self.assertTrue(result.passed, str(result.json()))
+
+    def test_invalid_annotation_page_see_also_v3(self):
+        invalid_values = [
+            {'id': 'https://example.org/metadata/page.xml', 'type': 'Dataset'},
+            [{'type': 'Dataset'}],
+        ]
+        for fixture in ('fixtures/3/annoPage.json', 'fixtures/3/simple_video.json'):
+            for value in invalid_values:
+                with self.subTest(fixture=fixture, seeAlso=value):
+                    resource = json.loads(read_fixture(fixture))
+                    page = (resource if resource['type'] == 'AnnotationPage'
+                            else resource['items'][0]['items'][0])
+                    page['seeAlso'] = value
+                    result = check_manifest(json.dumps(resource), '3.0')
+                    self.assertFalse(result.passed)
+
     def test_bad_manifests_v3(self):
         for bad_data in ['fixtures/3/broken_simple_image.json',
                          'fixtures/3/broken_choice.json',
