@@ -4,34 +4,37 @@
     "title": "providers",
     "type": "array",
     "items": {
-        "allOf": [
-            {
-                "$ref": "Agent.json"
+        "title": "provider",
+        "type": "object",
+        "properties": {
+            "id": {
+                "$ref": "properties.json#/$defs/id"
             },
-            {
-                "title": "provider",
-                "type": "object",
-                "properties": {
-                    "label": {
-                        "$ref": "properties.json#/$defs/lngString"
-                    },
-                    "homepage": {
-                        "$ref": "Homepage.json"
-                    },
-                    "logo": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "Resource.json"
-                        }
-                    },
-                    "seeAlso": {
-                        "$ref": "SeeAlso.json"
-                    }
-                },
-                "required": [
-                    "label"
-                ]
+            "type": {
+                "type": "string",
+                "pattern": "^Agent$",
+                "default": "Agent"
+            },
+            "label": {
+                "$ref": "properties.json#/$defs/lngString"
+            },
+            "homepage": {
+                "$ref": "Homepage.json"
+            },
+            "logo": {
+                "type": "array",
+                "items": {
+                    "$ref": "Resource.json"
+                }
+            },
+            "seeAlso": {
+                "$ref": "SeeAlso.json"
             }
+        },
+        "required": [
+            "id",
+            "type",
+            "label"
         ]
     }
 }
